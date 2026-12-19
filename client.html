@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Programme de fidélité · Avify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f7fa;--surface:#fff;--surface-2:#f9fbfd;--ink:#061b3a;--ink-2:#08264d;--muted:#65758c;--line:#e2e8f0;--gold:#d99213;--gold-light:#ffcf55;--ok:#1b7f55;--ok-bg:rgba(27,127,85,.09);--warn:#a85a00;--warn-bg:rgba(217,146,19,.13);--err:#b3261e;--off:#c3cddb;--ring:rgba(217,146,19,.45);--shadow:0 1px 2px rgba(6,27,58,.04),0 6px 20px rgba(6,27,58,.05);--toast-bg:#061b3a;--toast-ink:#fff;--toast-err-bg:#b3261e;--toast-err-ink:#fff;--display:'Cormorant Garamond',Georgia,serif;--body:'Karla',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0a0f1a;--surface:#111a2c;--surface-2:#0d1524;--ink:#e6ecf5;--ink-2:#cbd7e6;--muted:#8a9bb3;--line:#1e2c44;--ok:#4cc38a;--ok-bg:rgba(76,195,138,.1);--warn:#ffb454;--warn-bg:rgba(255,180,84,.11);--err:#ff8a80;--off:#34445f;--shadow:none;--toast-bg:#e6ecf5;--toast-ink:#0a0f1a;--toast-err-bg:#ff8a80;--toast-err-ink:#2a0a08}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);min-height:100vh}
+[hidden]{display:none!important}
+.hd{background:linear-gradient(135deg,#061b3a,#0b3366);color:#fff;padding-top:env(safe-area-inset-top)}
+.hd-in{max-width:560px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font:600 26px/1 var(--display);letter-spacing:.01em}
+.mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--gold-light),var(--gold));display:grid;place-items:center;font:700 21px/1 var(--display);color:#061b3a}
+.help{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:0 16px;min-height:38px;border:1px solid rgba(255,255,255,.3);border-radius:99px;display:inline-flex;align-items:center}
+.help:focus-visible{outline:3px solid var(--gold-light);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:28px 16px 56px}
+h1{font:600 clamp(32px,9.5vw,42px)/1.08 var(--display);margin:0 0 6px;letter-spacing:-.01em}
+.biz{font:500 22px/1.25 var(--display);color:var(--muted);margin:0 0 24px;overflow-wrap:anywhere}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+h2{font:600 24px/1.15 var(--display);margin:0 0 16px}
+.field+.field{margin-top:22px}
+.lb{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.hint{font-size:13.5px;line-height:1.45;color:var(--muted);margin:8px 0 0}
+.err{color:var(--err);font-size:13.5px;font-weight:500;margin:8px 0 0}
+input[type=text],select{width:100%;min-height:48px;padding:11px 14px;font:inherit;font-size:16px;color:var(--ink);background:var(--surface-2);border:1px solid var(--line);border-radius:12px;outline:none;transition:border-color .15s,box-shadow .15s;appearance:none;-webkit-appearance:none}
+input::placeholder{color:var(--muted);opacity:.85}
+input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--ring)}
+[aria-invalid=true]{border-color:var(--err)!important}
+.sel{position:relative}
+.sel::after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+select{padding-right:42px}
+.meta{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cnt{font-size:12.5px;color:var(--muted);margin-top:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cnt.over{color:var(--err);font-weight:700}
+.swrow{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer}
+.swrow .t{font-weight:600;font-size:15.5px;line-height:1.35}
+.swr{display:flex;align-items:center;gap:10px;flex:none}
+.swst{font-size:13px;font-weight:600;color:var(--muted);min-width:62px;text-align:right}
+.sw{position:relative;width:52px;height:32px;flex:none}
+.sw input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.sw .tr{position:absolute;inset:0;border-radius:99px;background:var(--off);transition:background .2s}
+.sw .tr::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+.sw input:checked+.tr{background:var(--gold)}
+.sw input:checked+.tr::after{transform:translateX(20px)}
+.sw input:focus-visible+.tr{outline:3px solid var(--ring);outline-offset:3px}
+.ks{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;border-radius:12px;font-size:14.5px;line-height:1.45;margin-bottom:18px;border:1px solid transparent}
+.ks svg{flex:none;width:22px;height:22px;margin-top:1px}
+.ks.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok-bg)}
+.ks.warn{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.ks span{color:var(--ink);font-weight:500}
+.btn{width:100%;min-height:54px;border:0;border-radius:14px;background:linear-gradient(180deg,var(--gold-light),var(--gold));color:#061b3a;font:700 16px/1 var(--body);display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;box-shadow:0 4px 14px rgba(217,146,19,.28);transition:filter .15s,transform .1s}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{cursor:default;opacity:.75}
+.btn:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+.chk{display:none;width:20px;height:20px}
+.btn[data-s=done] .chk{display:block}
+.chk path{stroke-dasharray:24;stroke-dashoffset:0}
+.btn[data-s=done] .chk path{animation:draw .35s ease-out}
+@keyframes draw{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+#toasts{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:10;display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.toast{max-width:536px;width:100%;padding:14px 16px;border-radius:14px;background:var(--toast-bg);color:var(--toast-ink);box-shadow:0 8px 28px rgba(6,27,58,.28);font-size:15px;font-weight:600;animation:tin .22s ease-out}
+.toast.err{background:var(--toast-err-bg);color:var(--toast-err-ink)}
+.toast p{margin:0}
+.toast p+p{margin-top:4px;font-weight:400;font-size:14px;opacity:.92}
+@keyframes tin{from{opacity:0;transform:translateY(-8px)}}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:var(--warn-bg);border:1px solid var(--warn);margin-bottom:20px;font-size:14.5px;line-height:1.4}
+.retry{flex:none;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--body);cursor:pointer}
+.retry:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.invalid{text-align:center;padding:64px 8px}
+.invalid svg{width:64px;height:64px;color:var(--warn);margin-bottom:12px}
+.invalid p{color:var(--muted);margin:0 auto;max-width:380px}
+.invalid a{color:var(--ink);font-weight:600}
+.sk{border-radius:10px;background:linear-gradient(90deg,var(--line) 0%,var(--surface-2) 50%,var(--line) 100%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{from{background-position:200% 0}to{background-position:-200% 0}}
+#s-loading.failed .sk{animation:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="hd-in">
+  <div class="brand"><div class="mark" aria-hidden="true">A</div>Avify</div>
+  <a class="help" href="mailto:hello@avify.app?subject=Aide%20programme%20de%20fid%C3%A9lit%C3%A9">Aide</a>
+</div></header>
+
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<main class="wrap">
+
+<section id="s-invalid" class="invalid" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>
+  <h1>Lien invalide</h1>
+  <p>Ce lien n’est pas reconnu. Contactez Avify pour obtenir le vôtre : <a href="mailto:hello@avify.app">hello@avify.app</a></p>
+</section>
+
+<section id="s-loading" aria-busy="true">
+  <div id="banner" class="banner" hidden>
+    <span>Impossible de charger vos réglages. Vérifiez votre connexion.</span>
+    <button type="button" class="retry" id="retry">Réessayer</button>
+  </div>
+  <h1>Programme de fidélité</h1>
+  <div class="sk" style="height:26px;width:52%;margin:10px 0 24px"></div>
+  <div class="card"><div class="sk" style="height:26px;width:40%;margin-bottom:18px"></div><div class="sk" style="height:32px"></div></div>
+  <div class="card"><div class="sk" style="height:26px;width:46%;margin-bottom:18px"></div><div class="sk" style="height:48px;margin-bottom:14px"></div><div class="sk" style="height:48px"></div></div>
+  <div class="card"><div class="sk" style="height:26px;width:50%;margin-bottom:18px"></div><div class="sk" style="height:48px"></div></div>
+</section>
+
+<section id="s-main" hidden>
+  <h1>Programme de fidélité</h1>
+  <p class="biz" id="biz"></p>
+
+  <form id="form" novalidate autocomplete="off">
+
+    <div class="card">
+      <h2>Programme</h2>
+      <label class="swrow">
+        <span class="t">Activer le programme de fidélité</span>
+        <span class="swr"><span class="swst" id="swst" aria-hidden="true"></span><span class="sw"><input type="checkbox" id="enabled" role="switch"><span class="tr"></span></span></span>
+      </label>
+      <p class="hint">Quand c’est désactivé, vos clients ne voient plus la carte de fidélité sur leur page.</p>
+    </div>
+
+    <div class="card">
+      <h2>Récompense</h2>
+      <div class="field">
+        <label class="lb" for="goal">Objectif</label>
+        <div class="sel">
+          <select id="goal" aria-describedby="h-goal e-goal">
+            <option value="5">5 visites</option>
+            <option value="8">8 visites</option>
+            <option value="10">10 visites</option>
+          </select>
+        </div>
+        <p class="hint" id="h-goal">Nombre de visites avant la récompense</p>
+        <p class="err" id="e-goal" role="alert" hidden></p>
+      </div>
+      <div class="field">
+        <label class="lb" for="reward">Récompense</label>
+        <input type="text" id="reward" maxlength="120" placeholder="Ex: -20% sur votre prochaine visite" aria-describedby="h-reward e-reward">
+        <div class="meta">
+          <p class="hint" id="h-reward">Ce texte apparaît sur la carte de votre client.</p>
+          <span class="cnt" id="cnt">0 / 120</span>
+        </div>
+        <p class="err" id="e-reward" role="alert" hidden></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Clé du personnel</h2>
+      <div class="ks" id="ks"><span id="ksi" style="display:contents"></span><span id="kst"></span></div>
+      <label class="lb" for="key">Nouvelle clé</label>
+      <input type="text" id="key" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" aria-describedby="h-key e-key">
+      <p class="hint" id="h-key"></p>
+      <p class="err" id="e-key" role="alert" hidden></p>
+    </div>
+
+    <button type="submit" class="btn" id="save" data-s="idle">
+      <svg class="chk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+      <span id="lbl">Enregistrer les modifications</span>
+    </button>
+  </form>
+</section>
+
+</main>
+
+<script>
+(function(){
+"use strict";
+var BASE="https://ptfijeyhgmtcsedyiwto.supabase.co";
+var KEY="sb_publishable_gtihO7sbuhLIOG7ausRhXg_sYupQjXZ";
+var token=new URLSearchParams(location.search).get("t");
+var $=function(i){return document.getElementById(i)};
+var snap=null,hasKey=false,saving=false,toastT=null,doneT=null;
+var SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+var IC_KEY=SVG+'<path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>';
+var IC_WARN=SVG+'<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
+var BTN={idle:"Enregistrer les modifications",busy:"Enregistrement…",done:"Enregistré"};
+var NET="Enregistrement impossible. Vérifiez votre connexion et réessayez.";
+
+function show(n){["invalid","loading","main"].forEach(function(s){$("s-"+s).hidden=s!==n})}
+
+function rpc(name,body){
+  return fetch(BASE+"/rest/v1/rpc/"+name,{
+    method:"POST",
+    headers:{"Content-Type":"application/json",apikey:KEY,Authorization:"Bearer "+KEY},
+    body:JSON.stringify(body)
+  }).then(function(r){if(!r.ok)throw 0;return r.json()});
+}
+
+function toast(a,b,err){
+  var box=$("toasts");box.innerHTML="";clearTimeout(toastT);
+  var t=document.createElement("div");t.className="toast"+(err?" err":"");
+  var p=document.createElement("p");p.textContent=a;t.appendChild(p);
+  if(b){var q=document.createElement("p");q.textContent=b;t.appendChild(q)}
+  box.appendChild(t);
+  toastT=setTimeout(function(){box.innerHTML=""},(b||err)?5000:3000);
+}
+
+function setErr(f,m){var e=$("e-"+f);e.textContent=m;e.hidden=false;$(f).setAttribute("aria-invalid","true")}
+function clrErr(f){$("e-"+f).hidden=true;$(f).removeAttribute("aria-invalid")}
+
+function setBtn(s){var b=$("save");b.dataset.s=s;$("lbl").textContent=BTN[s];b.disabled=s==="busy"}
+function count(){var n=$("reward").value.length;$("cnt").textContent=n+" / 120";$("cnt").classList.toggle("over",n>100)}
+function swState(){$("swst").textContent=$("enabled").checked?"Activé":"Désactivé"}
+
+function keyStat(){
+  var el=$("ks");
+  el.className="ks "+(hasKey?"ok":"warn");
+  $("ksi").innerHTML=hasKey?IC_KEY:IC_WARN;
+  $("kst").textContent=hasKey?"Une clé est définie. Vos employés peuvent scanner.":"Aucune clé définie. Le scanner ne fonctionnera pas tant qu’aucune clé n’est enregistrée.";
+  $("kst").style.fontWeight="500";
+  $("key").placeholder=hasKey?"Nouvelle clé (min 4 caractères)":"Choisissez une clé (min 4 caractères)";
+  $("h-key").textContent=hasKey?"Laissez vide pour conserver la clé actuelle. Sinon, tapez-en une nouvelle : vos employés devront utiliser cette nouvelle clé dans le scanner.":"Choisissez une clé et communiquez-la à vos employés : ils en auront besoin dans le scanner.";
+}
+
+function render(c){
+  $("biz").textContent=c.business_name||"";
+  if(c.business_name)document.title=c.business_name+" · Avify";
+  $("enabled").checked=!!c.enabled;
+  $("goal").value=String(c.goal);
+  $("reward").value=c.reward||"";
+  snap={enabled:!!c.enabled,goal:Number(c.goal),reward:(c.reward||"").trim()};
+  hasKey=!!c.has_staff_key;
+  keyStat();count();swState();
+  show("main");
+  if(!snap.reward)$("reward").focus();else if(!hasKey)$("key").focus();
+}
+
+function load(){
+  if(!token){show("invalid");return}
+  $("banner").hidden=true;$("s-loading").classList.remove("failed");
+  show("loading");
+  rpc("loyalty_client_get_config",{p_token:token}).then(function(r){
+    if(r&&r.ok)render(r);
+    else if(r&&r.error==="invalid")show("invalid");
+    else throw 0;
+  }).catch(function(){
+    $("s-loading").classList.add("failed");$("banner").hidden=false;
+  });
+}
+
+function save(){
+  if(saving)return;
+  ["goal","reward","key"].forEach(clrErr);
+  var reward=$("reward").value.trim().slice(0,120);
+  var keyVal=$("key").value.trim();
+  var enabled=$("enabled").checked;
+  var goal=Number($("goal").value);
+  var bad=[];
+  if(!reward&&snap.reward){setErr("reward","La récompense ne peut pas être vide.");bad.push("reward")}
+  if(keyVal&&keyVal.length<4){setErr("key","La clé doit contenir au moins 4 caractères.");bad.push("key")}
+  if(bad.length){$(bad[0]).focus();return}
+
+  var body={p_token:token};
+  if(enabled!==snap.enabled)body.p_enabled=enabled;
+  if(goal!==snap.goal)body.p_goal=goal;
+  if(reward!==snap.reward)body.p_reward=reward;
+  if(keyVal)body.p_staff_key=keyVal;
+  if(Object.keys(body).length===1){toast("Aucune modification à enregistrer.");return}
+
+  saving=true;clearTimeout(doneT);setBtn("busy");
+  rpc("loyalty_client_update_config",body).then(function(r){
+    saving=false;
+    if(r&&r.ok){
+      snap={enabled:enabled,goal:goal,reward:reward};
+      $("reward").value=reward;count();
+      var extra=null;
+      if(body.p_staff_key&&r.key_updated===true){
+        hasKey=true;$("key").value="";keyStat();
+        extra="Les employés doivent maintenant utiliser la nouvelle clé dans le scanner.";
+      }
+      toast("Modifications enregistrées",extra);
+      setBtn("done");
+      doneT=setTimeout(function(){setBtn("idle")},1500);
+    }else if(r&&r.error==="invalid"){
+      show("invalid");
+    }else if(r&&r.error==="invalid_goal"){
+      setBtn("idle");setErr("goal","Objectif invalide : choisissez 5, 8 ou 10.");$("goal").focus();
+    }else{
+      throw 0;
+    }
+  }).catch(function(){
+    saving=false;setBtn("idle");toast(NET,null,true);
+  });
+}
+
+$("form").addEventListener("submit",function(e){e.preventDefault();save()});
+$("reward").addEventListener("input",function(){count();clrErr("reward")});
+$("key").addEventListener("input",function(){clrErr("key")});
+$("goal").addEventListener("change",function(){clrErr("goal")});
+$("enabled").addEventListener("change",swState);
+$("retry").addEventListener("click",load);
+
+load();
+})();
+</script>
+</body>
+</html>
